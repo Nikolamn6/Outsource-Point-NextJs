@@ -240,7 +240,7 @@ export default function AboutPage() {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
-            <Link href="/uslugi/">
+            <Link href="/kol-tsentar-uslugi/">
               <Button
                 variant="outline"
                 className="border-white text-white hover:bg-white/10 text-lg px-8 h-14 rounded-lg font-semibold"

@@ -63,7 +63,7 @@ const AppointmentForm = () => {
               Към началото
             </Button>
           </Link>
-          <Link href="/uslugi/">
+          <Link href="/kol-tsentar-uslugi/">
             <Button variant="outline" className="btn-outline">
               Разгледайте услугите
             </Button>

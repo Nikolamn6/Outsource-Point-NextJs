@@ -154,7 +154,7 @@ export default function HomePage() {
                 и проучвания.
               </p>
               <Link
-                href="/uslugi/"
+                href="/kol-tsentar-uslugi/"
                 className="text-[#2E4A91] font-medium flex items-center gap-2 hover:text-[#2ED573] transition-colors"
               >
                 Научете повече <ArrowRight className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function HomePage() {
                 платформи.
               </p>
               <Link
-                href="/uslugi/"
+                href="/upravlenie-na-chat-kanali/"
                 className="text-[#2E4A91] font-medium flex items-center gap-2 hover:text-[#2ED573] transition-colors"
               >
                 Научете повече <ArrowRight className="w-4 h-4" />
@@ -183,7 +183,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-12">
-            <Link href="/uslugi/">
+            <Link href="/kol-tsentar-uslugi/">
               <Button className="btn-primary text-lg px-8 py-6">
                 Вижте всички услуги
                 <ArrowRight className="ml-2 w-5 h-5" />

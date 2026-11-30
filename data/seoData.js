@@ -92,11 +92,19 @@ export const professionalServiceJsonLd = {
     itemListElement: [
       {
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Кол център услуги' },
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Кол-Център услуги',
+          url: `${SITE_URL}/kol-tsentar-uslugi/`,
+        },
       },
       {
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Управление на чат канали' },
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Управление на чат канали',
+          url: `${SITE_URL}/upravlenie-na-chat-kanali/`,
+        },
       },
     ],
   },
@@ -110,7 +118,7 @@ export const PAGE_META = {
     navLabel: 'Начало',
     title: 'Outsource Point – аутсорсинг кол център и чат канали',
     description:
-      'Българска аутсорсинг компания за кол център услуги – входящи и изходящи кампании и управление на чат канали на български и английски език.',
+      'Българска аутсорсинг компания за кол център услуги – входящи и изходящи кампании и управление на чат канали на български и английски език от 2016 г.',
   },
   '/za-nas/': {
     navLabel: 'За нас',
@@ -124,11 +132,17 @@ export const PAGE_META = {
     description:
       'Запознайте се с екипа на Outsource Point – професионалисти с дългогодишен опит в обслужването на клиенти и управлението на кол център кампании.',
   },
-  '/uslugi/': {
-    navLabel: 'Услуги',
-    title: 'Услуги – кол център и чат канали | Outsource Point',
+  '/kol-tsentar-uslugi/': {
+    navLabel: 'Кол-Център услуги',
+    title: 'Кол-Център услуги – аутсорсинг кол център | Outsource Point',
     description:
-      'Пълен спектър кол център услуги – входящи и изходящи кампании, 24/7 hotline, телемаркетинг, проучвания и управление на чат канали WhatsApp и Viber.',
+      'Аутсорсинг кол център услуги – входяща линия и 24/7 hotline, изходящи търговски кампании, телемаркетинг, проучвания и гласови съобщения към клиенти.',
+  },
+  '/upravlenie-na-chat-kanali/': {
+    navLabel: 'Управление на чат канали',
+    title: 'Управление на чат канали – WhatsApp, Viber | Outsource Point',
+    description:
+      'Управление на чат канали WhatsApp, Viber, Messenger, Instagram, Webchat и SMS – обработка на входящи съобщения и изходящи кампании от нашия екип.',
   },
   '/ceni/': {
     navLabel: 'Цени',
@@ -140,37 +154,37 @@ export const PAGE_META = {
     navLabel: 'Блог',
     title: 'Блог за кол център и обслужване на клиенти | Outsource Point',
     description:
-      'Полезни статии за кол център услуги, управление на чат канали, телемаркетинг и обслужване на клиенти от експертите на Outsource Point.',
+      'Полезни статии и практични съвети за кол център услуги, управление на чат канали, телемаркетинг и обслужване на клиенти от експертите на Outsource Point.',
   },
   '/kontakti/': {
     navLabel: 'Контакти',
-    title: 'Контакти – Outsource Point | кол център във Враца',
+    title: 'Контакти и адрес – Outsource Point | кол център във Враца',
     description:
-      'Свържете се с Outsource Point – телефон, имейл и адрес в гр. Враца. Изпратете запитване и ще се свържем с вас за безплатна консултация.',
+      'Свържете се с Outsource Point – телефон, имейл и адрес в гр. Враца. Изпратете запитване и ще се свържем с вас за безплатна консултация и оферта.',
   },
   '/zapazi-chas/': {
     navLabel: 'Запазете час',
-    title: 'Запазете час за консултация | Outsource Point',
+    title: 'Запазете час за безплатна консултация | Outsource Point',
     description:
-      'Запазете час за безплатна консултация с Outsource Point. Попълнете формата и ще се свържем с вас за потвърждение на удобно за вас време.',
+      'Запазете час за безплатна консултация с Outsource Point. Попълнете формата и ще се свържем с вас в рамките на 24 часа за потвърждение на удобен час.',
   },
   '/politika-za-poveritelnost/': {
     navLabel: 'Политика за поверителност',
-    title: 'Политика за поверителност | Outsource Point',
+    title: 'Политика за поверителност и лични данни | Outsource Point',
     description:
       'Политика за поверителност на АУТСОРС ПОЙНТ ГРУП – какви лични данни събираме, за какви цели, на какво основание и какви са вашите права по GDPR.',
   },
   '/biskvitki/': {
     navLabel: 'Политика за бисквитки',
-    title: 'Политика за бисквитки | Outsource Point',
+    title: 'Политика за бисквитки (cookies) на сайта | Outsource Point',
     description:
       'Политика за бисквитки на Outsource Point – необходими, аналитични и маркетингови бисквитки, доставчици, срокове и как да оттеглите съгласието си.',
   },
   '/obshti-usloviya/': {
     navLabel: 'Общи условия',
-    title: 'Общи условия за ползване | Outsource Point',
+    title: 'Общи условия за ползване на уебсайта | Outsource Point',
     description:
-      'Общи условия за ползване на уебсайта на Outsource Point (АУТСОРС ПОЙНТ ГРУП) – предмет, права, интелектуална собственост и приложимо право.',
+      'Общи условия за ползване на уебсайта на Outsource Point (АУТСОРС ПОЙНТ ГРУП) – предмет, права и задължения, интелектуална собственост и приложимо право.',
   },
 };
 
@@ -178,6 +192,32 @@ export const PAGE_META = {
 export const SITEMAP_ROUTES = Object.keys(PAGE_META).filter(
   (route) => route !== '/zapazi-chas/',
 );
+
+// Dedicated Schema.org `Service` block for each individual service page.
+export function serviceJsonLd(path, { serviceType, channels } = {}) {
+  const page = PAGE_META[path];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}${path}#service`,
+    name: page.navLabel,
+    serviceType: serviceType || page.navLabel,
+    description: page.description,
+    url: `${SITE_URL}${path}`,
+    inLanguage: 'bg-BG',
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'Country', name: 'Bulgaria' },
+    availableLanguage: ['bg', 'en'],
+    ...(channels
+      ? {
+          availableChannel: channels.map((name) => ({
+            '@type': 'ServiceChannel',
+            name,
+          })),
+        }
+      : {}),
+  };
+}
 
 const absoluteUrl = (u) => (u.startsWith('http') ? u : `${SITE_URL}${u}`);
 
@@ -233,12 +273,40 @@ export function buildMetadata({
   };
 }
 
+// Shorter <title> / meta description for posts whose full headline is too long
+// for search results. The visible H1 on the page always keeps the full title.
+const BLOG_META_OVERRIDES = {
+  '24-7-hotline-podrazhka': {
+    title: '24/7 Hotline поддръжка – денонощно обслужване на клиенти',
+  },
+  'nps-i-udovletvorenost-na-klientite': {
+    title: 'NPS и удовлетвореност на клиентите | Outsource Point',
+    description:
+      'Какво е NPS и защо измерването на удовлетвореността на клиентите е ключово за растежа? Научете как обратната връзка подобрява вашия бизнес и продажби.',
+  },
+  'telemarketing-dobri-praktiki': {
+    title: 'Телемаркетинг: 7 добри практики за продажби по телефона',
+    description:
+      '7 доказани добри практики за успешен телемаркетинг и търговски кампании по телефона – подготовка, скриптове, активно изслушване и проследяване на резултатите.',
+  },
+  'upravlenie-na-chat-kanali': {
+    title: 'WhatsApp, Viber и Messenger за по-добро клиентско изживяване',
+  },
+  'vhodyashta-vs-izhodyashta-liniya': {
+    title: 'Входяща срещу изходяща линия: коя е подходяща за бизнеса',
+    description:
+      'Каква е разликата между входяща и изходяща линия в кол центъра? Научете коя услуга е подходяща за вашия бизнес и кога е най-добре да комбинирате двете.',
+  },
+};
+
 // Metadata for an individual blog post (/blog/[slug]/).
 export function getBlogPostMetadata(post) {
+  const o = BLOG_META_OVERRIDES[post.slug] || {};
+  const branded = `${post.title} | ${SITE_NAME}`;
   return buildMetadata({
     path: `/blog/${post.slug}/`,
-    title: `${post.title} | ${SITE_NAME}`,
-    description: post.metaDescription,
+    title: o.title || (branded.length <= 60 ? branded : post.title),
+    description: o.description || post.metaDescription,
     image: post.image,
     type: 'article',
     publishedTime: post.date,

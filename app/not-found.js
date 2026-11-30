@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import SiteLayout from '@/components/layout/SiteLayout';
 
 export const metadata = {
-  title: 'Страницата не е намерена | Outsource Point',
+  title: 'Страницата не е намерена (грешка 404) | Outsource Point',
   description:
-    'Търсената страница не съществува или е преместена. Върнете се към началото или се свържете с екипа на Outsource Point.',
+    'Търсената страница не съществува или е преместена. Върнете се към началото, разгледайте услугите ни или се свържете с екипа на Outsource Point.',
   robots: { index: false, follow: true },
 };
 

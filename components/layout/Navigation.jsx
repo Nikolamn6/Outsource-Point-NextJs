@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Facebook, Linkedin } from 'lucide-react';
+import { Menu, Facebook, Linkedin, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { LOGO_URL, NAV_ITEMS, CONTACT_INFO } from '@/data/siteData';
@@ -17,6 +17,10 @@ const normalize = (p) => {
 const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [, setIsScrolled] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileSubOpen, setMobileSubOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const hoverRef = useRef(false);
   const pathname = normalize(usePathname());
 
   useEffect(() => {
@@ -25,11 +29,40 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close the desktop dropdown on outside click / Escape
+  useEffect(() => {
+    const onClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) setDropdownOpen(false);
+    };
+    const onKey = (e) => e.key === 'Escape' && setDropdownOpen(false);
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  // Close menus after navigation; keep the mobile services group expanded on its pages
+  useEffect(() => {
+    setDropdownOpen(false);
+    setMobileSubOpen(
+      NAV_ITEMS.some((item) =>
+        (item.children || []).some((c) => {
+          const t = normalize(c.href);
+          return pathname === t || pathname.startsWith(`${t}/`);
+        }),
+      ),
+    );
+  }, [pathname]);
+
   const isActivePath = (href) => {
     const target = normalize(href);
     if (target === '/') return pathname === '/';
     return pathname === target || pathname.startsWith(`${target}/`);
   };
+
+  const isGroupActive = (item) => (item.children || []).some((c) => isActivePath(c.href));
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
@@ -51,6 +84,81 @@ const Navigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
+              if (item.children) {
+                const groupActive = isGroupActive(item);
+                return (
+                  <div
+                    key={item.label}
+                    ref={dropdownRef}
+                    className="relative group"
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== 'mouse') return;
+                      hoverRef.current = true;
+                      setDropdownOpen(true);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType !== 'mouse') return;
+                      hoverRef.current = false;
+                      setDropdownOpen(false);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setDropdownOpen((o) => (hoverRef.current ? true : !o))}
+                      aria-haspopup="true"
+                      aria-expanded={dropdownOpen}
+                      aria-controls="services-menu"
+                      className={`nav-link relative flex items-center gap-1 cursor-pointer ${
+                        groupActive
+                          ? 'text-[#2E4A91] font-semibold'
+                          : 'text-slate-500 hover:text-[#2E4A91]'
+                      }`}
+                      data-testid="nav-services-trigger"
+                    >
+                      {item.label}
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`}
+                      />
+                      {groupActive && (
+                        <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#2ED573] rounded-full" />
+                      )}
+                    </button>
+
+                    {/* Always rendered in the HTML (crawlable), only visually hidden when closed */}
+                    <div
+                      id="services-menu"
+                      className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 transition-all duration-200 ${
+                        dropdownOpen
+                          ? 'visible opacity-100 translate-y-0'
+                          : 'invisible opacity-0 -translate-y-1'
+                      }`}
+                      data-testid="nav-services-menu"
+                    >
+                      <ul className="min-w-[270px] bg-white rounded-xl shadow-lg border border-slate-100 py-2">
+                        {item.children.map((child) => {
+                          const childActive = isActivePath(child.href);
+                          return (
+                            <li key={child.href}>
+                              <Link
+                                href={`${child.href}/`}
+                                className={`block px-5 py-3 text-sm font-medium transition-colors border-l-4 ${
+                                  childActive
+                                    ? 'text-[#2E4A91] font-semibold bg-slate-50 border-[#2ED573]'
+                                    : 'text-slate-600 border-transparent hover:bg-slate-50 hover:text-[#2E4A91]'
+                                }`}
+                                data-testid={`nav-${child.href.replace(/\//g, '')}`}
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              }
+
               const isActive = isActivePath(item.href);
               return (
                 <Link
@@ -105,6 +213,52 @@ const Navigation = () => {
                   className="h-10 w-auto object-contain mb-2"
                 />
                 {NAV_ITEMS.map((item) => {
+                  if (item.children) {
+                    const groupActive = isGroupActive(item);
+                    return (
+                      <div key={item.label}>
+                        <button
+                          type="button"
+                          onClick={() => setMobileSubOpen((o) => !o)}
+                          aria-expanded={mobileSubOpen}
+                          aria-controls="mobile-services-menu"
+                          className={`w-full flex items-center justify-between font-medium text-base transition-colors ${
+                            groupActive ? 'text-[#2E4A91] font-bold' : 'text-slate-700 hover:text-[#2E4A91]'
+                          }`}
+                          data-testid="mobile-services-trigger"
+                        >
+                          {item.label}
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform duration-200 ${mobileSubOpen ? 'rotate-180' : ''}`}
+                          />
+                        </button>
+                        {mobileSubOpen && (
+                          <ul id="mobile-services-menu" className="mt-3 ml-1 pl-4 border-l-2 border-slate-100 space-y-3">
+                            {item.children.map((child) => {
+                              const childActive = isActivePath(child.href);
+                              return (
+                                <li key={child.href}>
+                                  <Link
+                                    href={`${child.href}/`}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`block text-[15px] transition-colors ${
+                                      childActive
+                                        ? 'text-[#2E4A91] font-bold'
+                                        : 'text-slate-600 font-medium hover:text-[#2E4A91]'
+                                    }`}
+                                    data-testid={`mobile-nav-${child.href.replace(/\//g, '')}`}
+                                  >
+                                    {child.label}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  }
+
                   const isActive = isActivePath(item.href);
                   return (
                     <Link

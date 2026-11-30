@@ -16,7 +16,13 @@ export const NAV_ITEMS = [
   { label: "Начало", href: "/" },
   { label: "За нас", href: "/za-nas" },
   { label: "Екип", href: "/ekip" },
-  { label: "Услуги", href: "/uslugi" },
+  {
+    label: "Услуги",
+    children: [
+      { label: "Кол-Център услуги", href: "/kol-tsentar-uslugi" },
+      { label: "Управление на чат канали", href: "/upravlenie-na-chat-kanali" }
+    ]
+  },
   { label: "Цени", href: "/ceni" },
   { label: "Блог", href: "/blog" },
   { label: "Контакти", href: "/kontakti" }

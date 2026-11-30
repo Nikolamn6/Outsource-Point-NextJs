@@ -26,8 +26,13 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
   `components/forms/ContactForm.jsx`, `components/forms/AppointmentForm.jsx`.
 
 ## Routes (12 indexable + appointment + 404)
-/, /za-nas, /ekip, /uslugi, /ceni, /blog, /blog/[slug] (6 posts),
-/kontakti, /zapazi-chas (noindex), /politika-za-poveritelnost, /biskvitki, /obshti-usloviya, 404.
+/, /za-nas, /ekip, /kol-tsentar-uslugi, /upravlenie-na-chat-kanali, /ceni, /blog,
+/blog/[slug] (6 posts), /kontakti, /zapazi-chas (noindex), /politika-za-poveritelnost,
+/biskvitki, /obshti-usloviya, 404.
+- No /uslugi/ page: "Услуги" in the nav is a dropdown (button) with the two service pages.
+  Dropdown links are always in the HTML (crawlable). Old /uslugi/ → 301 to
+  /kol-tsentar-uslugi/ via public/.htaccess.
+- `node scripts/seo-report.mjs` (after build) prints title/description/content lengths per page.
 
 ## SEO
 - Unique `metadata` per page (title 50–60, description 140–160), canonical (trailing slash),

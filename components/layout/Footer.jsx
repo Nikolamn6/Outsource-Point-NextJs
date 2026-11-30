@@ -40,7 +40,7 @@ const Footer = () => (
         <div>
           <h2 className="font-semibold text-lg mb-4">Бързи връзки</h2>
           <ul className="space-y-2">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.flatMap((item) => item.children || [item]).map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
