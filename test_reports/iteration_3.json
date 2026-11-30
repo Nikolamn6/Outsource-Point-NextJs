@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only test of the new features: legal pages (privacy, cookies, terms), footer company info and legal links, consent checkbox in the contact and appointment forms, GTM dataLayer events (page_view, generate_lead), branded 404 page, sitemap, and mobile overflow at 390px. Everything requested passed. One real EmailJS submission was made per form (contact and appointment). Only minor polish items were found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ContactPage map iframe (existing issue, not new)", "issue": "The Google Maps embed shows 'Karnobat, Bulgaria' even though the address is in Vratsa. The place ID 0x40ab5b2b8e4cd8e3:0x400a01269bf4e20 in the pb param points to the wrong place.", "selector": "iframe on /kontakti", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "AppointmentPage success state", "issues": ["The thank-you view does not render <Seo>, so document.title falls back to the default 'Outsource Point | Кол център услуги'."]},
+      {"screen": "Cookie policy tables on mobile (390px)", "issues": ["The 4th column ('Срок') is only reachable by scrolling the table sideways and nothing hints that it scrolls. The page itself does not overflow. Optional: add a scroll hint or a stacked card layout on mobile."]},
+      {"screen": "Footer / Contact", "issues": ["Two different addresses are shown. The registered seat is 'ул. „Трапезица“ 6' and the contact address is 'ул. Антим I, №1, Партер'. Confirm this is intentional (registered seat vs office), and consider labelling the first one 'Седалище и адрес на управление'."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: add <Seo> to the AppointmentPage submitted state",
+    "Optional: fix the Google Maps embed on /kontakti so it points to the Vratsa address",
+    "Optional: confirm the two different addresses and label them",
+    "Note: LEGAL_LAST_UPDATED is 'юни 2026 г.'. Make sure this matches the real publication date."
+  ],
+  "critical_code_review_comments": [
+    "ConsentCheckbox uses native 'required' plus an if(!consent) return guard in the handler. Browser validation blocks submit and shows 'Please check this box...'. The approach is solid.",
+    "ContactPage resets consent to false after a successful submit (verified). This is good.",
+    "GTM: no gtm.js script is injected when REACT_APP_GTM_ID is empty (verified, 0 scripts). The page_view event fires after 50ms so it picks up the correct title (verified page_title matches)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "One real EmailJS contact submission (name 'TEST Тестов', test@example.com) and one appointment submission (TEST Тестов) were sent for verification.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified: all 3 legal pages render h1, legal-toc (11/7/8 links matching the section count), and legal-last-updated. TOC anchors scroll correctly (scroll-mt-28 works under the fixed header). The cookie page has 3 tables. footer-company-info shows the name, EIK 207937846, VAT BG207937846 and the Vratsa address. The footer privacy, cookies and terms links navigate and scroll to the top. Both forms are blocked without consent (0 EmailJS requests), and the privacy link inside the label goes to /politika-za-poveritelnost (target _blank). After submit, generate_lead is pushed with form_name contact / appointment. page_view is pushed on every SPA navigation with page_path. /nqma-takava shows not-found-page, and not-found-home-btn goes to /. sitemap.xml has 17 URLs including the 3 new ones. At 390px there is no horizontal overflow on the legal pages, the 404 page, /kontakti or the footer. Do not resubmit EmailJS forms unnecessarily."
+}

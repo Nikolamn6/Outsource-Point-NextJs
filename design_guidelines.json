@@ -1,0 +1,156 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-6xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-5xl font-bold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-semibold",
+        "body_large": "text-lg md:text-xl leading-relaxed",
+        "body_default": "text-base leading-relaxed text-slate-600",
+        "caption": "text-sm text-slate-500 uppercase tracking-wider"
+      }
+    },
+    "colors": {
+      "primary": {
+        "DEFAULT": "#2E4A91",
+        "foreground": "#FFFFFF",
+        "hover": "#243b75"
+      },
+      "secondary": {
+        "DEFAULT": "#2ED573",
+        "foreground": "#0F172A",
+        "hover": "#25b861"
+      },
+      "background": {
+        "DEFAULT": "#FFFFFF",
+        "subtle": "#F8FAFC",
+        "dark": "#0F172A"
+      },
+      "text": {
+        "DEFAULT": "#0F172A",
+        "muted": "#64748B",
+        "inverted": "#FFFFFF"
+      },
+      "border": {
+        "DEFAULT": "#E2E8F0",
+        "subtle": "#F1F5F9"
+      }
+    },
+    "spacing": {
+      "container_padding": "px-4 md:px-8 lg:px-12",
+      "section_spacing": "py-16 md:py-24",
+      "element_spacing": "gap-6 md:gap-8"
+    },
+    "visual_enhancers": {
+      "radius": "rounded-lg",
+      "shadows": {
+        "card": "shadow-sm hover:shadow-md transition-shadow duration-300",
+        "floating": "shadow-xl shadow-blue-900/5"
+      },
+      "glassmorphism": "bg-white/80 backdrop-blur-md border border-white/20",
+      "gradients": {
+        "hero_overlay": "bg-gradient-to-r from-slate-900/90 to-slate-900/40",
+        "subtle_bg": "bg-gradient-to-b from-slate-50 to-white"
+      }
+    }
+  },
+  "layout_strategies": {
+    "grid_system": {
+      "bento_grid": "grid grid-cols-1 md:grid-cols-3 gap-6",
+      "feature_split": "grid grid-cols-1 lg:grid-cols-2 gap-12 items-center",
+      "card_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+    },
+    "containers": {
+      "main": "max-w-7xl mx-auto w-full",
+      "narrow": "max-w-3xl mx-auto w-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#2E4A91] text-white hover:bg-[#243b75] rounded-full px-8 py-3 font-semibold transition-all shadow-lg shadow-blue-900/20",
+      "secondary": "bg-[#2ED573] text-slate-900 hover:bg-[#25b861] rounded-full px-8 py-3 font-semibold transition-all",
+      "outline": "border-2 border-[#2E4A91] text-[#2E4A91] hover:bg-[#2E4A91] hover:text-white rounded-full px-8 py-3 font-semibold transition-all"
+    },
+    "cards": {
+      "service": "bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group",
+      "team": "bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all",
+      "pricing": "bg-white p-8 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden"
+    },
+    "navigation": {
+      "wrapper": "fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all",
+      "link": "text-slate-600 hover:text-[#2E4A91] font-medium transition-colors text-sm uppercase tracking-wide"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": {
+        "url": "https://images.unsplash.com/photo-1758448511255-ac2a24a135d7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjBvZmZpY2UlMjBpbnRlcmlvciUyMGJyaWdodHxlbnwwfHx8fDE3NzA2MzM4NzN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Modern corporate office lobby",
+        "usage": "Hero section background with overlay"
+      },
+      "about_team": {
+        "url": "https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwzfHxidXNpbmVzcyUyMHRlYW0lMjBtZWV0aW5nJTIwcHJvZmVzc2lvbmFsfGVufDB8fHx8MTc3MDYzMzg3OXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Diverse business team collaborating",
+        "usage": "About Us section"
+      },
+      "service_call_center": {
+        "url": "https://images.unsplash.com/photo-1766066014237-00645c74e9c6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxjYWxsJTIwY2VudGVyJTIwYWdlbnQlMjBwcm9mZXNzaW9uYWwlMjBoZWFkc2V0JTIwc21pbGluZ3xlbnwwfHx8fDE3NzA2MzM4NzV8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Professional call center agent",
+        "usage": "Services section or CTA background"
+      },
+      "logo": {
+        "url": "https://customer-assets.emergentagent.com/job_0e036c52-7bc1-4caa-a075-dcdf09e74446/artifacts/9f1y0dnv_OUTSOURCE-POINT-LOGO-COLOUR-300x83.webp",
+        "alt": "Outsource Point Logo"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred_set": ["Phone", "Mail", "MapPin", "Users", "Headset", "BarChart", "Globe", "CheckCircle", "ArrowRight", "Menu", "X", "ChevronUp"]
+    }
+  },
+  "page_structure": {
+    "navigation": [
+      { "label": "Начало", "href": "#home" },
+      { "label": "За нас", "href": "#about" },
+      { "label": "Екип", "href": "#team" },
+      { "label": "Услуги", "href": "#services" },
+      { "label": "Цени", "href": "#pricing" },
+      { "label": "Кариери", "href": "#careers" },
+      { "label": "Контакти", "href": "#contact" }
+    ],
+    "sections": {
+      "hero": "Full height or large padding, background image with overlay, clear value prop, primary CTA (Appointment) + secondary CTA (Services)",
+      "about": "Split layout: Text content (History, Mission) vs Image. Highlight principles: Transparency, Correctness, Responsibility",
+      "services": "Grid layout. Cards for Inbound, Outbound, Chat Support. Use icons for visual cues.",
+      "team": "Grid of profile cards. Image + Name + Position + Short Bio.",
+      "pricing": "3-column table. Highlight 'Custom' or 'Popular' plan. Disclaimer about indicative prices.",
+      "careers": "List or Grid of open positions. Emphasis on 'Bulgarian & English support'.",
+      "contact": "Two columns: Contact Info + Map vs Contact Form.",
+      "appointment_modal": "Dialog component. Fields: Name, Surname, Email, Phone, Message."
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": "Build a single-page application (SPA) feel with smooth scroll to sections. Use React Router if multi-page is preferred, but anchor links work well for this content volume.",
+    "language": "ALL visible text must be in Bulgarian (bg-BG). Use Google Translate if needed for placeholder text, but keep it professional.",
+    "theme": "Strictly LIGHT THEME. Corporate, clean, white/gray backgrounds. No dark mode toggle needed.",
+    "responsiveness": "Mobile menu is critical. Use a sheet/drawer for the mobile navigation.",
+    "interactive": "Add hover states to all cards and buttons. Use 'framer-motion' for subtle entrance animations (fade-in up).",
+    "forms": "Use Shadcn UI Form components. No backend integration required, just UI validation and console.log on submit.",
+    "maps": "Use an iframe for Google Maps in the contact section (Sofia, Bulgaria coordinates)."
+  },
+  "universal_guidelines": {
+    "design_philosophy": "Fusion over Imitation. Mix Corporate Trust with Modern Tech aesthetics.",
+    "anti_patterns": [
+      "Do not use generic 'Bootstrap' look.",
+      "Avoid low contrast text.",
+      "Do not use 'Inter' for headings - use 'Manrope'.",
+      "No full-screen gradients."
+    ],
+    "accessibility": "Ensure text contrast ratios meet WCAG AA. Use semantic HTML."
+  }
+}

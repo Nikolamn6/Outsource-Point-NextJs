@@ -1,0 +1,51 @@
+{
+  "summary": "Frontend-only testing of Outsource Point site. Verified Кариери removal, Блог section with 6 posts, blog post detail pages, related posts, active-nav highlighting, and SEO/OG meta tags across 9 routes. All functional requirements pass. One SEO issue identified: duplicate <meta name=description> tags due to static one in public/index.html not being overridden by the React 19 hoisted Seo component.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "seo_issues": [
+      {
+        "component": "public/index.html + Seo.jsx",
+        "issue": "Two <meta name=\"description\"> tags rendered on every page. The first one comes from /app/frontend/public/index.html and is IDENTICAL on every route ('Outsource Point - Кол център услуги и управление на чат канали. Професионално обслужване на клиенти на български и английски език.'). The second one is the per-page dynamic description hoisted by React 19 from <Seo>. Most crawlers (and document.querySelector) read the FIRST tag, so effectively every page exposes the SAME meta description even though the project requirement says each page must have a UNIQUE description. og:description, og:title, <title> and canonical ARE unique per page and work correctly.",
+        "priority": "MEDIUM",
+        "fix_suggestion": "Remove the static <meta name=\"description\"> (and ideally the static <title>) from /app/frontend/public/index.html so React 19 hoisted tags from <Seo> are the only descriptions. Keep a generic fallback only if desired."
+      }
+    ]
+  },
+  "verified_pass": [
+    "Desktop nav shows Блог link (data-testid=nav-blog) and no Кариери",
+    "Mobile sheet menu shows Блог and no Кариери",
+    "Footer 'Бързи връзки' shows Блог and no Кариери",
+    "Zero <a href=\"/karierni\"> anchors anywhere in the DOM (UI cannot reach old careers route)",
+    "/blog renders 6 article cards with data-testid blog-card-<slug> and blog-read-more-<slug>",
+    "All 6 expected slugs found: zashto-da-autsorsnete-kol-tsentar, vhodyashta-vs-izhodyashta-liniya, upravlenie-na-chat-kanali, nps-i-udovletvorenost-na-klientite, telemarketing-dobri-praktiki, 24-7-hotline-podrazhka",
+    "Clicking 'Прочетете повече' navigates to /blog/<slug>; blog-post element renders with header, meta info (date+read time), featured image, 7 h2 headings and paragraphs",
+    "Related posts section 'Още от блога' renders 3 cards (data-testid related-<slug>) and back-to-blog link is present",
+    "Top nav Блог link is highlighted/active (font-semibold + underline) on /blog and on /blog/<slug>",
+    "Per-page UNIQUE values verified for: document.title (9/9 unique), <link rel=canonical> (9/9 unique), <meta property=og:title> (9/9 unique), <meta property=og:description> (9/9 unique), <meta property=og:url> (9/9 unique)",
+    "JSON-LD <script type=application/ld+json> present on homepage (Organization) and on blog post (BlogPosting)",
+    "All pages render without console errors",
+    "Routes tested: /, /za-nas, /ekip, /uslugi, /ceni, /blog, /kontakti, /zapazi-chas, /blog/telemarketing-dobri-praktiki"
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "Remove the static <meta name=\"description\"> from /app/frontend/public/index.html (line 7) so the per-page React 19 hoisted description from <Seo> is not shadowed by the identical static one. Optionally also remove the static <title> to keep <head> clean.",
+    "Optional: also add a default <meta name=\"description\"> only as a SSR/no-JS fallback that is generic/empty rather than identical to the homepage description."
+  ],
+  "critical_code_review_comments": [
+    "public/index.html contains a static <meta name=description> that duplicates the React 19 hoisted Seo meta on every route. Crawlers will see two description tags and most use the first (static) one => unique-per-page description requirement effectively broken.",
+    "Seo.jsx relies on window.location.origin for canonical/og:url. This is fine in client-only SPA but would break under SSR. Acceptable here since the app is purely client-side.",
+    "BlogPostPage uses NotFound but does not set HTTP 404 (impossible in pure SPA) — acceptable trade-off for static hosting.",
+    "Footer iterates NAV_ITEMS so adding/removing nav items automatically updates the footer — clean design."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "~95% (all functional requirements pass; 1 SEO duplication issue)"},
+  "test_credentials": "N/A - public site",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend-only Bulgarian presentation site. SEO meta is injected via React 19 metadata hoisting in /app/frontend/src/components/Seo.jsx. When verifying meta tags, ALWAYS use document.querySelectorAll (not querySelector) because public/index.html still contains a static <meta name=description> that yields duplicates. Blog data is in /app/frontend/src/data/blogData.js with 6 posts. data-testids: nav-<route>, blog-card-<slug>, blog-read-more-<slug>, blog-post, back-to-blog, related-<slug>.",
+  "rca_of_the_issue": "RCA for duplicate meta description: React 19 document metadata hoisting APPENDS <meta> tags to <head>; it does NOT replace existing tags with the same name attribute. Because /app/frontend/public/index.html ships with a hard-coded <meta name=\"description\" content=\"...\"> (line 7), every route ends up with two description meta tags. Reproduction: open any route → DevTools → document.querySelectorAll('meta[name=\"description\"]').length === 2. Mitigation: delete the static tag from index.html (or set it to an empty/neutral fallback) so the Seo component's per-page description becomes the sole meta description."
+}
