@@ -41,7 +41,19 @@
 ##         -agent: "main"  # or "testing" or "user"
 ##         -comment: "Detailed comment about status"
 ##
-## metadata:
+##   - task: "EmailJS forms (contact + appointment) with real keys"
+    implemented: true
+    working: true
+    file: "lib/emailjs.js, components/forms/ContactForm.jsx, components/forms/AppointmentForm.jsx, .env.local -> frontend/.env"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Keys saved via platform secrets (written to /app/frontend/.env); /app/.env.local is a symlink to it so Next.js loads them (dev + build). One real test per form: EmailJS 200 OK; appointment success screen now scrolls into view on mobile; contact success toast shown (verified with intercepted request, no extra emails). Keys embedded in out/ build. Real inbox delivery to be confirmed by user. Do NOT send more real emails without user permission."
+
+metadata:
 ##   created_by: "main_agent"
 ##   version: "1.0"
 ##   test_sequence: 0

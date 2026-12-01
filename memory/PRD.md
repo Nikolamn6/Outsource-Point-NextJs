@@ -77,3 +77,9 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
 - Lighthouse mobile (static build): Performance 97 on home/services/chat/blog/contacts, CLS 0, TBT 30–50 ms, Best Practices 100, SEO 100, Accessibility 96 (only colour contrast: brand green #2ED573 small labels on white + some slate-400 meta text — left unchanged, design decision pending with user).
 - Tried and reverted: `experimental.inlineCss` (HTML 2.5× bigger, no clear gain).
 - Upload: build needs `.env.local` with NEXT_PUBLIC_EMAILJS_PUBLIC_KEY / SERVICE_ID / TEMPLATE_ID (and optional NEXT_PUBLIC_GTM_ID) BEFORE `yarn build`; upload the whole `out/` folder incl. `.htaccess`.
+
+## EmailJS live (Dec 2026)
+- Keys NEXT_PUBLIC_EMAILJS_PUBLIC_KEY / SERVICE_ID / TEMPLATE_ID saved via platform secrets card → platform writes them to `/app/frontend/.env` (legacy template location). `/app/.env.local` is a symlink → `frontend/.env`, so Next.js loads them in dev and `yarn build` (do not delete the symlink or the frontend/ folder; never copy key values into code).
+- Verified: both forms → EmailJS `200 OK` (one real test email each, marked "ТЕСТ"); keys embedded in `out/`.
+- AppointmentForm scrolls the thank-you message into view after submit (mobile UX).
+- `.gitignore`: `!.env.example` so the names-only template is in the repo; `.env.local` stays ignored.

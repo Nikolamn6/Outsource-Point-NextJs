@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowLeft, CheckCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,15 @@ const AppointmentForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [consent, setConsent] = useState(false);
+  const successRef = useRef(null);
+
+  // The form is long: after a successful submit, bring the (much shorter) thank-you
+  // message into view — otherwise phones are left looking at the footer.
+  useEffect(() => {
+    if (!submitted || !successRef.current) return;
+    successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    successRef.current.focus({ preventScroll: true });
+  }, [submitted]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -47,7 +56,13 @@ const AppointmentForm = () => {
 
   if (submitted) {
     return (
-      <div className="max-w-lg mx-auto text-center py-16" data-testid="appointment-success">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        className="max-w-lg mx-auto text-center py-16 outline-none"
+        data-testid="appointment-success"
+      >
         <div className="w-20 h-20 mx-auto mb-6 bg-[#2ED573]/10 rounded-full flex items-center justify-center">
           <CheckCircle className="w-10 h-10 text-[#2ED573]" />
         </div>
