@@ -235,3 +235,5 @@ testing_agent_results:
 
   - agent: "testing"
     message: "Re-test of H1 fix: PASS on all 19 routes at 320/360/390/414, no horizontal scroll; font sizes as expected; NPS screenshots at 360/390 show full H1 inside the screen. Note: /app/.env missing so tested via http://localhost:3000 (next dev)."
+    - agent: "main"
+      message: "Launch prep: /ceni/ -> /kontakti/ 302 in public/.htaccess; whole .htaccess verified on temporary local Apache 2.4 (redirects, 404 status, caching, security headers, brotli/gzip). No UI code changes in this step."

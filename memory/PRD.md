@@ -83,3 +83,8 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
 - Verified: both forms → EmailJS `200 OK` (one real test email each, marked "ТЕСТ"); keys embedded in `out/`.
 - AppointmentForm scrolls the thank-you message into view after submit (mobile UX).
 - `.gitignore`: `!.env.example` so the names-only template is in the repo; `.env.local` stays ignored.
+
+## Launch prep (Dec 2026)
+- `/ceni/` → 302 (temporary) to `/kontakti/` in `public/.htaccess` while pricing is hidden; restore steps in `data/siteConfig.js` now include deleting that RewriteRule.
+- `.htaccess` verified on a real Apache 2.4.71 (temporary, removed afterwards): https/www/`/uslugi/`/`/ceni/` redirects, folder-without-slash → direct https 301, custom 404 with 404 status, no directory listing, cache headers, security headers, Brotli (falls back to Gzip; hosts with server-level gzip keep gzip).
+- User decisions: brand green #2ED573 stays (no contrast change); cookie banner = external service, LATER; no analytics now; no floating buttons; AI page untouched; legal texts (Google Maps mention) handled by their lawyer — do not edit legal pages.
