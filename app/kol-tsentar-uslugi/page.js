@@ -25,8 +25,9 @@ export default function CallCenterServicesPage() {
 
       <section className="section-padding bg-white" data-testid="call-center-services">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div>
+          <div className="flex flex-col gap-16">
+            {/* Text + image on top, centered */}
+            <div className="max-w-4xl mx-auto text-center">
               <p className="text-lg text-slate-600 mb-6 leading-relaxed">
                 Компанията ни е тясно специализирана в предоставянето на Кол-център услуги и обслужването на крайни клиенти през този комуникационен канал. Имаме дългогодишен опит във всякакъв тип кампании за обслужване на клиенти, като най-много опит имаме в тези от търговски, маркетингов и аналитичен характер.
               </p>
@@ -44,11 +45,12 @@ export default function CallCenterServicesPage() {
                 height={533}
                 loading="lazy"
                 decoding="async"
-                className="rounded-2xl shadow-lg w-full h-auto"
+                className="rounded-2xl shadow-lg w-full max-w-3xl h-auto mx-auto"
               />
             </div>
 
-            <div className="space-y-6">
+            {/* Service cards below: one row on desktop, stacked on mobile */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Inbound */}
               <div className="bg-slate-50 rounded-2xl p-6 lg:p-8 border-2 border-[#2E4A91]">
                 <div className="flex items-center gap-3 mb-6">
