@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
 import { getPostBySlug } from '@/data/blogData';
+import { unsplashSrcSet } from '@/lib/images';
 
 // "Свързани услуги" section: the other service + related blog articles (server component).
 const RelatedServices = ({ service, postSlugs = [], className = 'bg-slate-50' }) => {
@@ -55,6 +56,8 @@ const RelatedServices = ({ service, postSlugs = [], className = 'bg-slate-50' })
               <Link href={`/blog/${post.slug}/`} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
                 <img
                   src={post.image}
+                  srcSet={unsplashSrcSet(post.image)}
+                  sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
                   alt={post.title}
                   width={1200}
                   height={800}

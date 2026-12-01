@@ -44,13 +44,15 @@ export const TEAM_MEMBERS = [
     name: "Десислава Петкова",
     position: "Зам. Супервайзър",
     description: "С над 5 години опит в изходящите телефонни кампании, свързани с обслужването на клиенти в различни сектори.",
-    image: TEAM_PHOTOS.desislava
+    image: TEAM_PHOTOS.desislava,
+    imageSrcSet: "/desislava-480.webp 480w, /desislava.webp 892w"
   },
   {
     name: "Нели Мицева",
     position: "Супервайзър",
     description: "С дългогодишен опит в обслужването на клиенти и над 3 години в ръководенето на екипи в сектора на изходящите телефонни кампании.",
-    image: TEAM_PHOTOS.neli
+    image: TEAM_PHOTOS.neli,
+    imageSrcSet: "/neli-480.webp 480w, /neli.webp 900w"
   }
 ];
 

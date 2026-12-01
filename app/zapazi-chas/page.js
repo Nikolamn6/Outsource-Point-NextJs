@@ -1,6 +1,7 @@
 import { Calendar } from 'lucide-react';
 import SiteLayout from '@/components/layout/SiteLayout';
 import AppointmentForm from '@/components/forms/AppointmentForm';
+import FormToaster from '@/components/FormToaster';
 import { buildMetadata } from '@/data/seoData';
 
 export const metadata = buildMetadata({ path: '/zapazi-chas/', noindex: true });
@@ -8,6 +9,7 @@ export const metadata = buildMetadata({ path: '/zapazi-chas/', noindex: true });
 export default function AppointmentPage() {
   return (
     <SiteLayout showContactStrip={false}>
+      <FormToaster />
       {/* Page Header */}
       <section className="bg-gradient-to-r from-[#2E4A91] to-[#243b75] pt-32 pb-16">
         <div className="max-w-7xl mx-auto px-4 md:px-8">

@@ -12,6 +12,7 @@ import { SERVICE_PAGES } from '@/data/servicePages';
 import { CHAT_INDUSTRIES } from '@/data/industriesData';
 import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from '@/data/seoData';
 import { SERVICES } from '@/data/siteData';
+import { unsplashSrcSet } from '@/lib/images';
 
 const PATH = '/upravlenie-na-chat-kanali/';
 
@@ -78,6 +79,8 @@ export default function ChatChannelsPage() {
 
               <img
                 src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&w=800&q=80"
+                srcSet={unsplashSrcSet('https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&w=800&q=80')}
+                sizes="(min-width: 768px) 768px, 100vw"
                 alt="Чат канали"
                 width={800}
                 height={533}

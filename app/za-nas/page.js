@@ -5,6 +5,7 @@ import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import { buildMetadata, breadcrumbJsonLd } from '@/data/seoData';
+import { unsplashSrcSet } from '@/lib/images';
 
 export const metadata = buildMetadata({ path: '/za-nas/' });
 
@@ -40,6 +41,8 @@ export default function AboutPage() {
               <div className="relative">
                 <img
                   src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+                srcSet={unsplashSrcSet('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80')}
+                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 45vw, 100vw"
                   alt="Екип на Outsource Point"
                   width={800}
                   height={533}
@@ -216,6 +219,8 @@ export default function AboutPage() {
             <div className="relative">
               <img
                 src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                srcSet={unsplashSrcSet('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80')}
+                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 45vw, 100vw"
                 alt="Технологии"
                 width={800}
                 height={533}
@@ -235,7 +240,7 @@ export default function AboutPage() {
           <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">Запознайте се с нашия екип от професионалисти</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/ekip/">
-              <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 h-14 rounded-lg font-semibold">
+              <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold">
                 Вижте екипа
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -243,7 +248,7 @@ export default function AboutPage() {
             <Link href="/kol-tsentar-uslugi/">
               <Button
                 variant="outline"
-                className="border-white text-white hover:bg-white/10 text-lg px-8 h-14 rounded-lg font-semibold"
+                className="border-white text-white hover:bg-white/10 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold"
               >
                 Нашите услуги
               </Button>

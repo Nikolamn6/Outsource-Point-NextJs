@@ -15,9 +15,11 @@ import SiteLayout from '@/components/layout/SiteLayout';
 import HeroScrollIndicator from '@/components/HeroScrollIndicator';
 import JsonLd from '@/components/JsonLd';
 import HomeIndustries from '@/components/HomeIndustries';
+import HeroPreload from '@/components/HeroPreload';
+import { unsplashSrcSet } from '@/lib/images';
 import { SHOW_PRICING_PAGE } from '@/data/siteConfig';
 import { buildMetadata, professionalServiceJsonLd } from '@/data/seoData';
-import { HERO_BG, TEAM_MEMBERS, CONTACT_INFO } from '@/data/siteData';
+import { TEAM_MEMBERS, CONTACT_INFO } from '@/data/siteData';
 
 export const metadata = buildMetadata({ path: '/' });
 
@@ -25,17 +27,14 @@ export default function HomePage() {
   return (
     <SiteLayout showContactStrip={false}>
       <JsonLd data={professionalServiceJsonLd} />
+      <HeroPreload />
 
       {/* Hero Section */}
-      <section
-        data-testid="hero-section"
-        className="hero-section"
-        style={{ backgroundImage: `url(${HERO_BG})` }}
-      >
+      <section data-testid="hero-section" className="hero-section bg-hero">
         <div className="absolute inset-0 hero-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-32">
           <div className="max-w-4xl animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl max-[359px]:text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
               Аутсорсинг Кол-център специализиран в обслужването на крайни клиенти
             </h1>
             <p className="text-lg md:text-xl text-slate-200 mb-8 leading-relaxed max-w-2xl">
@@ -46,7 +45,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/zapazi-chas/">
                 <Button
-                  className="bg-[#2ED573] text-slate-900 hover:bg-[#25b861] text-lg px-8 h-14 rounded-lg font-semibold transition-all"
+                  className="bg-[#2ED573] text-slate-900 hover:bg-[#25b861] text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold transition-all"
                   data-testid="hero-cta-appointment"
                 >
                   Изпратете Запитване
@@ -56,7 +55,7 @@ export default function HomePage() {
               <a href={`tel:${CONTACT_INFO.phone}`}>
                 <Button
                   variant="outline"
-                  className="bg-white text-[#2E4A91] hover:bg-slate-100 border-white text-lg px-8 h-14 rounded-lg font-semibold transition-all"
+                  className="bg-white text-[#2E4A91] hover:bg-slate-100 border-white text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold transition-all"
                   data-testid="hero-cta-call"
                 >
                   <Phone className="mr-2 w-5 h-5" />
@@ -117,6 +116,8 @@ export default function HomePage() {
             <div className="relative">
               <img
                 src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+                srcSet={unsplashSrcSet('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80')}
+                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 45vw, 100vw"
                 alt="Екип на Outsource Point"
                 width={800}
                 height={533}
@@ -186,7 +187,7 @@ export default function HomePage() {
 
           <div className="text-center mt-12">
             <Link href="/kol-tsentar-uslugi/">
-              <Button className="btn-primary text-lg px-8 py-6">
+              <Button className="btn-primary text-lg px-8 max-[374px]:text-base max-[374px]:px-5 py-6">
                 Вижте всички услуги
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -245,7 +246,7 @@ export default function HomePage() {
 
           <div className="text-center mt-12">
             <Link href="/za-nas/">
-              <Button variant="outline" className="btn-outline text-lg px-8 py-6">
+              <Button variant="outline" className="btn-outline text-lg px-8 max-[374px]:text-base max-[374px]:px-5 py-6">
                 Научете повече за нас
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -271,6 +272,8 @@ export default function HomePage() {
               <div key={index} className="text-center w-44">
                 <img
                   src={member.image}
+                  srcSet={member.imageSrcSet}
+                  sizes="128px"
                   alt={member.name}
                   width={128}
                   height={128}
@@ -338,7 +341,7 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/zapazi-chas/">
-              <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 h-14 rounded-lg font-semibold">
+              <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold">
                 Запазете консултация
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -347,7 +350,7 @@ export default function HomePage() {
               <Link href="/ceni/">
                 <Button
                   variant="outline"
-                  className="border-white text-white hover:bg-white/10 text-lg px-8 h-14 rounded-lg font-semibold"
+                  className="border-white text-white hover:bg-white/10 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold"
                 >
                   Вижте цените
                 </Button>

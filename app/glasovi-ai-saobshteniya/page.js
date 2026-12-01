@@ -35,13 +35,13 @@ export default function AiVoiceMessagesPage() {
 
           <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/zapazi-chas/">
-              <Button className="btn-primary text-lg px-8 py-6">
+              <Button className="btn-primary text-lg px-8 max-[374px]:text-base max-[374px]:px-5 py-6">
                 Запазете консултация
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link href="/kol-tsentar-uslugi/">
-              <Button variant="outline" className="btn-outline text-lg px-8 py-6">
+              <Button variant="outline" className="btn-outline text-lg px-8 max-[374px]:text-base max-[374px]:px-5 py-6">
                 Кол-Център услуги
               </Button>
             </Link>

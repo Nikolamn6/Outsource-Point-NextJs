@@ -1,5 +1,5 @@
 import './globals.css';
-import { Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 import {
   SITE_URL,
   SITE_NAME,
@@ -12,11 +12,17 @@ import {
 import Providers from '@/components/Providers';
 import JsonLd from '@/components/JsonLd';
 
-const montserrat = Montserrat({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+// Montserrat v9 (variable 100–900), self-hosted from app/fonts/ – Latin + Cyrillic,
+// incl. the Bulgarian letter forms. No download from Google Fonts at build/dev time,
+// so the font can never silently fall back to Arial. License: app/fonts/OFL.txt
+const montserrat = localFont({
+  src: './fonts/montserrat-latin-cyrillic.woff2',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
   variable: '--font-montserrat',
+  preload: true,
+  adjustFontFallback: 'Arial',
 });
 
 const home = PAGE_META['/'];

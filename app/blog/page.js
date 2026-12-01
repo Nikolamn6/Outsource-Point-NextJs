@@ -5,6 +5,7 @@ import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import { buildMetadata, breadcrumbJsonLd } from '@/data/seoData';
 import { BLOG_POSTS } from '@/data/blogData';
+import { unsplashSrcSet } from '@/lib/images';
 
 export const metadata = buildMetadata({ path: '/blog/' });
 
@@ -36,6 +37,8 @@ export default function BlogPage() {
                 <Link href={`/blog/${post.slug}/`} className="block overflow-hidden">
                   <img
                     src={post.image}
+                    srcSet={unsplashSrcSet(post.image)}
+                    sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
                     alt={post.title}
                     width={1200}
                     height={800}

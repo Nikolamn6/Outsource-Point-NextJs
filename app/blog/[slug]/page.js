@@ -6,6 +6,7 @@ import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import BlogRelatedServices from '@/components/BlogRelatedServices';
+import { unsplashSrcSet } from '@/lib/images';
 import { getBlogPostMetadata, blogPostJsonLd, breadcrumbJsonLd } from '@/data/seoData';
 import { BLOG_POSTS, getPostBySlug, getRelatedPosts } from '@/data/blogData';
 
@@ -88,6 +89,8 @@ export default async function BlogPostPage({ params }) {
           {/* Featured image */}
           <img
             src={post.image}
+            srcSet={unsplashSrcSet(post.image)}
+            sizes="(min-width: 768px) 704px, 100vw"
             alt={post.title}
             width={1200}
             height={800}
@@ -125,6 +128,8 @@ export default async function BlogPostPage({ params }) {
                   <Link href={`/blog/${rp.slug}/`} className="block overflow-hidden">
                     <img
                       src={rp.image}
+                      srcSet={unsplashSrcSet(rp.image)}
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       alt={rp.title}
                       width={1200}
                       height={800}
@@ -167,7 +172,7 @@ export default async function BlogPostPage({ params }) {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/zapazi-chas/">
-              <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 h-14 rounded-lg font-semibold">
+              <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold">
                 Запазете консултация
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
@@ -175,7 +180,7 @@ export default async function BlogPostPage({ params }) {
             <Link href={post.category === "Чат канали" ? "/upravlenie-na-chat-kanali/" : "/kol-tsentar-uslugi/"}>
               <Button
                 variant="outline"
-                className="border-white text-white hover:bg-white/10 text-lg px-8 h-14 rounded-lg font-semibold"
+                className="border-white text-white hover:bg-white/10 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold"
               >
                 Нашите услуги
               </Button>

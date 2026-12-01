@@ -66,3 +66,14 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
 ## Status
 - `yarn build` passes with zero errors; `out/` generated with correct title/description/h1
   in raw HTML per route. Visual parity with original confirmed.
+
+## Mobile / speed / upload-readiness round (Dec 2026)
+- Font: Montserrat self-hosted via next/font/local (`app/fonts/montserrat-latin-cyrillic.woff2`, 47 KB, Latin+Cyrillic, Bulgarian forms, wght 100–900, OFL.txt). Fixes the intermittent fallback/Arial + build failures caused by next/font/google downloads. No Google Fonts requests.
+- Header images: `.bg-hero` (globals.css) → `hero-mobile.webp` (centre crop, 32 KB) < 768px, `hero.webp` ≥ 768px; `components/HeroPreload.jsx` preloads the right one with fetchpriority=high (home hero + PageHeader only).
+- Responsive images: `lib/images.js` unsplashSrcSet (400/800/1200); `services-call-center-800.webp`; team `*-480.webp` via `imageSrcSet` in siteData.
+- JS: mobile menu split into `components/layout/MobileMenu.jsx` (next/dynamic, prefetched after load / on pointerdown); sonner Toaster only on form pages (`components/FormToaster.jsx`); Google map lazy via `components/LazyMap.jsx` (IntersectionObserver). Shared First Load JS 134 → 122 kB.
+- Mobile layout: no horizontal scroll at 320–768px on all 19 routes (big CTA buttons `max-[374px]:text-base max-[374px]:px-5`; PageHeader auto title size for words ≥ 14 letters; headings wrap < 360px).
+- `.htaccess`: Brotli/Gzip, `/_next/static/` immutable 1 year, HTML/xml/txt no-cache, images 1 month, security headers.
+- Lighthouse mobile (static build): Performance 97 on home/services/chat/blog/contacts, CLS 0, TBT 30–50 ms, Best Practices 100, SEO 100, Accessibility 96 (only colour contrast: brand green #2ED573 small labels on white + some slate-400 meta text — left unchanged, design decision pending with user).
+- Tried and reverted: `experimental.inlineCss` (HTML 2.5× bigger, no clear gain).
+- Upload: build needs `.env.local` with NEXT_PUBLIC_EMAILJS_PUBLIC_KEY / SERVICE_ID / TEMPLATE_ID (and optional NEXT_PUBLIC_GTM_ID) BEFORE `yarn build`; upload the whole `out/` folder incl. `.htaccess`.

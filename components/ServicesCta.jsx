@@ -13,7 +13,7 @@ const ServicesCta = () => (
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <Link href="/zapazi-chas/">
-          <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 h-14 rounded-lg font-semibold">
+          <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold">
             Запазете консултация
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
@@ -22,7 +22,7 @@ const ServicesCta = () => (
           <Link href="/ceni/">
             <Button
               variant="outline"
-              className="border-white text-white hover:bg-white/10 text-lg px-8 h-14 rounded-lg font-semibold"
+              className="border-white text-white hover:bg-white/10 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold"
             >
               Вижте цените
             </Button>

@@ -3,6 +3,8 @@ import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import ContactForm from '@/components/forms/ContactForm';
+import FormToaster from '@/components/FormToaster';
+import LazyMap from '@/components/LazyMap';
 import { buildMetadata, breadcrumbJsonLd } from '@/data/seoData';
 import { CONTACT_INFO } from '@/data/siteData';
 
@@ -11,6 +13,7 @@ export const metadata = buildMetadata({ path: '/kontakti/' });
 export default function ContactPage() {
   return (
     <SiteLayout showContactStrip={false}>
+      <FormToaster />
       <JsonLd data={breadcrumbJsonLd('/kontakti/', 'Контакти')} />
       <PageHeader title="Контакти" description="Имате въпроси? Ще се радваме да ви помогнем" />
 
@@ -86,15 +89,9 @@ export default function ContactPage() {
 
               {/* Map */}
               <div className="rounded-2xl overflow-hidden border border-slate-200 h-64 lg:h-80">
-                <iframe
+                <LazyMap
                   title="Outsource Point Location"
                   src={`https://maps.google.com/maps?q=${encodeURIComponent('Antim I 1, 3000 Vratsa, Bulgaria')}&z=16&output=embed`}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
             </div>

@@ -49,6 +49,8 @@ export default function CallCenterServicesPage() {
 
               <img
                 src="/services-call-center.webp"
+                srcSet="/services-call-center-800.webp 800w, /services-call-center.webp 1536w"
+                sizes="(min-width: 768px) 768px, 100vw"
                 alt="Оператор в кол център обслужва крайни клиенти"
                 width={800}
                 height={533}

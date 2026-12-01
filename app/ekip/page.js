@@ -6,6 +6,7 @@ import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import { buildMetadata, breadcrumbJsonLd } from '@/data/seoData';
 import { TEAM_MEMBERS } from '@/data/siteData';
+import { unsplashSrcSet } from '@/lib/images';
 
 export const metadata = buildMetadata({ path: '/ekip/' });
 
@@ -75,6 +76,8 @@ export default function TeamPage() {
                 >
                   <img
                     src={member.image}
+                    srcSet={member.imageSrcSet}
+                    sizes="(min-width: 768px) 160px, 128px"
                     alt={member.name}
                     width={160}
                     height={160}
@@ -118,7 +121,7 @@ export default function TeamPage() {
                 служителите ни да дадат най-доброто от себе си.
               </p>
               <Link href="/kontakti/">
-                <Button className="btn-primary">
+                <Button className="btn-primary max-[359px]:!px-4">
                   Присъединете се към нас
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
@@ -128,6 +131,8 @@ export default function TeamPage() {
             <div className="relative">
               <img
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                srcSet={unsplashSrcSet('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80')}
+                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 45vw, 100vw"
                 alt="Екипна работа"
                 width={800}
                 height={533}
@@ -151,7 +156,7 @@ export default function TeamPage() {
             Outsource Point
           </p>
           <Link href="/kontakti/">
-            <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 h-14 rounded-lg font-semibold">
+            <Button className="bg-white text-[#2E4A91] hover:bg-slate-100 text-lg px-8 max-[374px]:text-base max-[374px]:px-5 h-14 rounded-lg font-semibold">
               Свържете се с нас
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

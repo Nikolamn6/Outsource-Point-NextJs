@@ -204,6 +204,16 @@
 }
 
 /* Hero section */
+.bg-hero {
+  background-image: url('/hero-mobile.webp');
+}
+
+@media (min-width: 768px) {
+  .bg-hero {
+    background-image: url('/hero.webp');
+  }
+}
+
 .hero-section {
   position: relative;
   min-height: 100vh;
@@ -426,4 +436,15 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
+}
+
+/* Very narrow phones (< 360px): let long Bulgarian words in headings wrap
+   instead of causing horizontal scrolling. No effect on 360px+ screens. */
+@media (max-width: 359px) {
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
 }
