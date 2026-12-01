@@ -1,9 +1,12 @@
-import { PhoneIncoming, PhoneOutgoing, CheckCircle } from 'lucide-react';
+import { PhoneIncoming, PhoneOutgoing, CheckCircle, MessageSquare } from 'lucide-react';
 import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import CertificationsStrip from '@/components/CertificationsStrip';
 import ServicesCta from '@/components/ServicesCta';
+import IndustriesSection from '@/components/IndustriesSection';
+import RelatedServices from '@/components/RelatedServices';
+import { CALL_CENTER_INDUSTRIES } from '@/data/industriesData';
 import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from '@/data/seoData';
 import { SERVICES } from '@/data/siteData';
 
@@ -15,7 +18,10 @@ export default function CallCenterServicesPage() {
   return (
     <SiteLayout>
       <JsonLd data={breadcrumbJsonLd(PATH, 'Кол-Център услуги')} />
-      <JsonLd data={serviceJsonLd(PATH, { serviceType: 'Call center outsourcing' })} />
+      <JsonLd data={serviceJsonLd(PATH, {
+            serviceType: 'Call center outsourcing',
+            audiences: CALL_CENTER_INDUSTRIES.map((i) => i.title),
+          })} />
 
       <PageHeader
         subtitle="Услуги"
@@ -102,7 +108,25 @@ export default function CallCenterServicesPage() {
         </div>
       </section>
 
-      <CertificationsStrip />
+      <IndustriesSection
+        label="Подходящи индустрии"
+        title="За кого са подходящи кол-център услугите"
+        intro="Кол-център услугите са подходящи за всеки бизнес, в който ежедневната комуникация с клиенти е ключова. Ето някои от индустриите, в които те носят най-голяма стойност."
+        items={CALL_CENTER_INDUSTRIES}
+      />
+
+      <CertificationsStrip className="bg-white" />
+
+      <RelatedServices
+        service={{
+          title: 'Управление на чат канали',
+          description: 'Управление на WhatsApp, Viber, Messenger, Instagram и други платформи.',
+          href: '/upravlenie-na-chat-kanali/',
+          Icon: MessageSquare,
+        }}
+        postSlugs={['vhodyashta-vs-izhodyashta-liniya', '24-7-hotline-podrazhka']}
+      />
+
       <ServicesCta />
     </SiteLayout>
   );

@@ -194,7 +194,7 @@ export const SITEMAP_ROUTES = Object.keys(PAGE_META).filter(
 );
 
 // Dedicated Schema.org `Service` block for each individual service page.
-export function serviceJsonLd(path, { serviceType, channels } = {}) {
+export function serviceJsonLd(path, { serviceType, channels, audiences } = {}) {
   const page = PAGE_META[path];
   return {
     '@context': 'https://schema.org',
@@ -208,6 +208,14 @@ export function serviceJsonLd(path, { serviceType, channels } = {}) {
     provider: { '@id': ORG_ID },
     areaServed: { '@type': 'Country', name: 'Bulgaria' },
     availableLanguage: ['bg', 'en'],
+    ...(audiences
+      ? {
+          audience: audiences.map((name) => ({
+            '@type': 'BusinessAudience',
+            audienceType: name,
+          })),
+        }
+      : {}),
     ...(channels
       ? {
           availableChannel: channels.map((name) => ({

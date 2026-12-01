@@ -33,6 +33,9 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
   Dropdown links are always in the HTML (crawlable). Old /uslugi/ → 301 to
   /kol-tsentar-uslugi/ via public/.htaccess.
 - `node scripts/seo-report.mjs` (after build) prints title/description/content lengths per page.
+- Service pages layout: centered text + image on top → service cards / supported channels below →
+  IndustriesSection (data/industriesData.js, unique list per page) → CertificationsStrip →
+  RelatedServices (other service + 2 blog posts) → ServicesCta. Service JSON-LD includes `audience`.
 
 ## SEO
 - Unique `metadata` per page (title 50–60, description 140–160), canonical (trailing slash),

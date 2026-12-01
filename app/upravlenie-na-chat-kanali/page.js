@@ -1,9 +1,12 @@
-import { MessageCircle, Smartphone } from 'lucide-react';
+import { MessageCircle, Smartphone, Headset } from 'lucide-react';
 import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
 import CertificationsStrip from '@/components/CertificationsStrip';
 import ServicesCta from '@/components/ServicesCta';
+import IndustriesSection from '@/components/IndustriesSection';
+import RelatedServices from '@/components/RelatedServices';
+import { CHAT_INDUSTRIES } from '@/data/industriesData';
 import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from '@/data/seoData';
 import { SERVICES } from '@/data/siteData';
 
@@ -45,6 +48,7 @@ export default function ChatChannelsPage() {
         data={serviceJsonLd(PATH, {
           serviceType: 'Chat channel management',
           channels: SERVICES.channels,
+          audiences: CHAT_INDUSTRIES.map((i) => i.title),
         })}
       />
 
@@ -56,9 +60,9 @@ export default function ChatChannelsPage() {
 
       <section className="section-padding bg-white" data-testid="chat-channels-services">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Text first in the HTML for a clean reading order; visually on the right on desktop */}
-            <div className="order-1 lg:order-2">
+          <div className="flex flex-col gap-16">
+            {/* Text + image on top, centered */}
+            <div className="max-w-4xl mx-auto text-center">
               <p className="text-lg text-slate-600 mb-6 leading-relaxed">
                 Ако компанията Ви е &quot;start-up&quot; и нямате още цял екип от специалисти в обслужването на клиенти или сте по-голяма компания, която иска да оптимизира своят разход като не редуцира качеството и обема си на обслужване, то тогава се свържете с нас относно тази услуга.
               </p>
@@ -76,19 +80,19 @@ export default function ChatChannelsPage() {
                 height={533}
                 loading="lazy"
                 decoding="async"
-                className="rounded-2xl shadow-lg w-full h-auto"
+                className="rounded-2xl shadow-lg w-full max-w-3xl h-auto mx-auto"
               />
             </div>
 
-            <div className="order-2 lg:order-1 space-y-8">
-              {/* Supported Channels */}
+            {/* Supported channels below */}
+            <div className="max-w-4xl mx-auto w-full">
               <div className="bg-white rounded-2xl p-6 lg:p-8 shadow-sm">
-                <h2 className="text-xl font-bold text-[#2E4A91] mb-6">Поддържани канали</h2>
+                <h2 className="text-xl font-bold text-[#2E4A91] mb-6 text-center">Поддържани канали</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {SERVICES.channels.map((channel, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-xl font-medium text-slate-700 border border-slate-100"
+                      className="flex items-center justify-center gap-3 px-4 py-3 bg-slate-50 rounded-xl font-medium text-slate-700 border border-slate-100"
                     >
                       {channelIcons[channel]}
                       <span>{channel}</span>
@@ -101,7 +105,25 @@ export default function ChatChannelsPage() {
         </div>
       </section>
 
-      <CertificationsStrip />
+      <IndustriesSection
+        label="Подходящи индустрии"
+        title="За кого е подходящо управлението на чат канали"
+        intro="Чат каналите са предпочитан начин за връзка за все повече клиенти. Ето някои от индустриите, в които професионалното управление на чат канали дава най-бърз резултат."
+        items={CHAT_INDUSTRIES}
+      />
+
+      <CertificationsStrip className="bg-white" />
+
+      <RelatedServices
+        service={{
+          title: 'Кол-Център услуги',
+          description: 'Входящи и изходящи линии, денонощна поддръжка, търговски кампании и проучвания.',
+          href: '/kol-tsentar-uslugi/',
+          Icon: Headset,
+        }}
+        postSlugs={['upravlenie-na-chat-kanali', 'nps-i-udovletvorenost-na-klientite']}
+      />
+
       <ServicesCta />
     </SiteLayout>
   );
