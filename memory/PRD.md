@@ -44,7 +44,7 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
 - Blog posts: BlogRelatedServices aside at the end (data/servicePages.js maps post → services).
 - /glasovi-ai-saobshteniya/ = "Coming Soon" page, 3rd item in the Услуги dropdown (badge "Coming Soon").
   PAGE_META entry has `noindex: true` → robots noindex + excluded from sitemap. On launch: remove
-  `noindex`, update title/description, remove `badge` in NAV_ITEMS (data/siteData.js).
+  `noindex`, update title/description. (NAV_ITEMS children support an optional `badge` label.)
 
 ## SEO
 - Unique `metadata` per page (title 50–60, description 140–160), canonical (trailing slash),

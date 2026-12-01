@@ -23,7 +23,7 @@ export const NAV_ITEMS = [
     children: [
       { label: "Кол-Център услуги", href: "/kol-tsentar-uslugi" },
       { label: "Управление на чат канали", href: "/upravlenie-na-chat-kanali" },
-      { label: "Гласови AI Съобщения", href: "/glasovi-ai-saobshteniya", badge: "Coming Soon" }
+      { label: "Гласови AI Съобщения", href: "/glasovi-ai-saobshteniya" }
     ]
   },
   ...(SHOW_PRICING_PAGE ? [{ label: "Цени", href: "/ceni" }] : []),
