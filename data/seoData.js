@@ -163,6 +163,15 @@ export const PAGE_META = {
     description:
       'Свържете се с Outsource Point – телефон, имейл и адрес в гр. Враца. Изпратете запитване и ще се свържем с вас за безплатна консултация и оферта.',
   },
+  '/glasovi-ai-saobshteniya/': {
+    navLabel: 'Гласови AI Съобщения',
+    // Coming Soon: не се индексира и не е в sitemap. При старт на услугата
+    // изтрийте реда noindex и обновете title/description.
+    noindex: true,
+    title: 'Гласови AI Съобщения – Coming Soon | Outsource Point',
+    description:
+      'Гласови AI съобщения от Outsource Point – нова услуга за автоматизирани гласови съобщения към вашите клиенти с изкуствен интелект. Очаквайте скоро!',
+  },
   '/zapazi-chas/': {
     navLabel: 'Запазете час',
     title: 'Запазете час за безплатна консултация | Outsource Point',
@@ -192,7 +201,10 @@ export const PAGE_META = {
 // Routes that belong in the sitemap (indexable only — the appointment page is noindex).
 // The pricing page is listed only while it is enabled in data/siteConfig.js.
 export const SITEMAP_ROUTES = Object.keys(PAGE_META).filter(
-  (route) => route !== '/zapazi-chas/' && (SHOW_PRICING_PAGE || route !== '/ceni/'),
+  (route) =>
+    route !== '/zapazi-chas/' &&
+    !PAGE_META[route].noindex &&
+    (SHOW_PRICING_PAGE || route !== '/ceni/'),
 );
 
 // FAQPage schema built from the same items that are rendered on the page.
@@ -260,6 +272,7 @@ export function buildMetadata({
   publishedTime,
 } = {}) {
   const page = PAGE_META[path] || {};
+  noindex = noindex || Boolean(page.noindex);
   const metaTitle = title || page.title || SITE_NAME;
   const metaDescription = description || page.description || '';
   const ogImage = image

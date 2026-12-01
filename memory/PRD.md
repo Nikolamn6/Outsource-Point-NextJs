@@ -42,6 +42,9 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
   Restore: flag → true, rename app/_ceni → app/ceni, rebuild (nav, footer, CTA buttons, sitemap follow the flag).
 - Home: HomeIndustries band after "Нашите услуги" (chips → /service/#industrii).
 - Blog posts: BlogRelatedServices aside at the end (data/servicePages.js maps post → services).
+- /glasovi-ai-saobshteniya/ = "Coming Soon" page, 3rd item in the Услуги dropdown (badge "Coming Soon").
+  PAGE_META entry has `noindex: true` → robots noindex + excluded from sitemap. On launch: remove
+  `noindex`, update title/description, remove `badge` in NAV_ITEMS (data/siteData.js).
 
 ## SEO
 - Unique `metadata` per page (title 50–60, description 140–160), canonical (trailing slash),

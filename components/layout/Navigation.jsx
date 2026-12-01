@@ -134,21 +134,26 @@ const Navigation = () => {
                       }`}
                       data-testid="nav-services-menu"
                     >
-                      <ul className="min-w-[270px] bg-white rounded-xl shadow-lg border border-slate-100 py-2">
+                      <ul className="min-w-[300px] bg-white rounded-xl shadow-lg border border-slate-100 py-2">
                         {item.children.map((child) => {
                           const childActive = isActivePath(child.href);
                           return (
                             <li key={child.href}>
                               <Link
                                 href={`${child.href}/`}
-                                className={`block px-5 py-3 text-sm font-medium transition-colors border-l-4 ${
+                                className={`flex items-center justify-between gap-3 px-5 py-3 text-sm font-medium transition-colors border-l-4 ${
                                   childActive
                                     ? 'text-[#2E4A91] font-semibold bg-slate-50 border-[#2ED573]'
                                     : 'text-slate-600 border-transparent hover:bg-slate-50 hover:text-[#2E4A91]'
                                 }`}
                                 data-testid={`nav-${child.href.replace(/\//g, '')}`}
                               >
-                                {child.label}
+                                <span className="whitespace-nowrap">{child.label}</span>
+                                {child.badge && (
+                                  <span className="whitespace-nowrap rounded-full bg-[#2ED573]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#25b861]">
+                                    {child.badge}
+                                  </span>
+                                )}
                               </Link>
                             </li>
                           );
@@ -241,14 +246,19 @@ const Navigation = () => {
                                   <Link
                                     href={`${child.href}/`}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className={`block text-[15px] transition-colors ${
+                                    className={`flex items-center gap-2 flex-wrap text-[15px] transition-colors ${
                                       childActive
                                         ? 'text-[#2E4A91] font-bold'
                                         : 'text-slate-600 font-medium hover:text-[#2E4A91]'
                                     }`}
                                     data-testid={`mobile-nav-${child.href.replace(/\//g, '')}`}
                                   >
-                                    {child.label}
+                                    <span>{child.label}</span>
+                                    {child.badge && (
+                                      <span className="whitespace-nowrap rounded-full bg-[#2ED573]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#25b861]">
+                                        {child.badge}
+                                      </span>
+                                    )}
                                   </Link>
                                 </li>
                               );
