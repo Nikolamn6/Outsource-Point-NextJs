@@ -1,4 +1,4 @@
-import { PhoneIncoming, PhoneOutgoing, CheckCircle, MessageSquare } from 'lucide-react';
+import { PhoneIncoming, PhoneOutgoing, CheckCircle } from 'lucide-react';
 import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
@@ -6,6 +6,9 @@ import CertificationsStrip from '@/components/CertificationsStrip';
 import ServicesCta from '@/components/ServicesCta';
 import IndustriesSection from '@/components/IndustriesSection';
 import RelatedServices from '@/components/RelatedServices';
+import FaqSection from '@/components/FaqSection';
+import { CALL_CENTER_FAQ } from '@/data/faqData';
+import { SERVICE_PAGES } from '@/data/servicePages';
 import { CALL_CENTER_INDUSTRIES } from '@/data/industriesData';
 import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from '@/data/seoData';
 import { SERVICES } from '@/data/siteData';
@@ -115,16 +118,14 @@ export default function CallCenterServicesPage() {
         items={CALL_CENTER_INDUSTRIES}
       />
 
-      <CertificationsStrip className="bg-white" />
+      <FaqSection path={PATH} title="Често задавани въпроси за кол-център услугите" items={CALL_CENTER_FAQ} />
+
+      <CertificationsStrip />
 
       <RelatedServices
-        service={{
-          title: 'Управление на чат канали',
-          description: 'Управление на WhatsApp, Viber, Messenger, Instagram и други платформи.',
-          href: '/upravlenie-na-chat-kanali/',
-          Icon: MessageSquare,
-        }}
+        service={SERVICE_PAGES.chat}
         postSlugs={['vhodyashta-vs-izhodyashta-liniya', '24-7-hotline-podrazhka']}
+        className="bg-white"
       />
 
       <ServicesCta />

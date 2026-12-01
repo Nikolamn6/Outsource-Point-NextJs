@@ -3,12 +3,12 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { getPostBySlug } from '@/data/blogData';
 
 // "Свързани услуги" section: the other service + related blog articles (server component).
-const RelatedServices = ({ service, postSlugs = [] }) => {
+const RelatedServices = ({ service, postSlugs = [], className = 'bg-slate-50' }) => {
   const posts = postSlugs.map(getPostBySlug).filter(Boolean);
   const { Icon } = service;
 
   return (
-    <section className="section-padding bg-slate-50" data-testid="related-services">
+    <section className={`section-padding ${className}`} data-testid="related-services">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
           <span className="text-sm font-semibold text-[#2ED573] uppercase tracking-wider">Разгледайте още</span>

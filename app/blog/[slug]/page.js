@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
+import BlogRelatedServices from '@/components/BlogRelatedServices';
 import { getBlogPostMetadata, blogPostJsonLd, breadcrumbJsonLd } from '@/data/seoData';
 import { BLOG_POSTS, getPostBySlug, getRelatedPosts } from '@/data/blogData';
 
@@ -101,6 +102,9 @@ export default async function BlogPostPage({ params }) {
               <ContentBlock key={i} block={block} />
             ))}
           </div>
+
+          {/* Related services */}
+          <BlogRelatedServices post={post} />
         </div>
       </article>
 

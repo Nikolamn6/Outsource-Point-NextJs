@@ -1,3 +1,5 @@
+import { SHOW_PRICING_PAGE } from '@/data/siteConfig';
+
 // Logo URL
 export const LOGO_URL = "/logo.webp";
 
@@ -23,7 +25,7 @@ export const NAV_ITEMS = [
       { label: "Управление на чат канали", href: "/upravlenie-na-chat-kanali" }
     ]
   },
-  { label: "Цени", href: "/ceni" },
+  ...(SHOW_PRICING_PAGE ? [{ label: "Цени", href: "/ceni" }] : []),
   { label: "Блог", href: "/blog" },
   { label: "Контакти", href: "/kontakti" }
 ];

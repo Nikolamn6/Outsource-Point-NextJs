@@ -1,4 +1,4 @@
-import { MessageCircle, Smartphone, Headset } from 'lucide-react';
+import { MessageCircle, Smartphone } from 'lucide-react';
 import SiteLayout from '@/components/layout/SiteLayout';
 import PageHeader from '@/components/layout/PageHeader';
 import JsonLd from '@/components/JsonLd';
@@ -6,6 +6,9 @@ import CertificationsStrip from '@/components/CertificationsStrip';
 import ServicesCta from '@/components/ServicesCta';
 import IndustriesSection from '@/components/IndustriesSection';
 import RelatedServices from '@/components/RelatedServices';
+import FaqSection from '@/components/FaqSection';
+import { CHAT_FAQ } from '@/data/faqData';
+import { SERVICE_PAGES } from '@/data/servicePages';
 import { CHAT_INDUSTRIES } from '@/data/industriesData';
 import { buildMetadata, breadcrumbJsonLd, serviceJsonLd } from '@/data/seoData';
 import { SERVICES } from '@/data/siteData';
@@ -112,16 +115,14 @@ export default function ChatChannelsPage() {
         items={CHAT_INDUSTRIES}
       />
 
-      <CertificationsStrip className="bg-white" />
+      <FaqSection path={PATH} title="Често задавани въпроси за управлението на чат канали" items={CHAT_FAQ} />
+
+      <CertificationsStrip />
 
       <RelatedServices
-        service={{
-          title: 'Кол-Център услуги',
-          description: 'Входящи и изходящи линии, денонощна поддръжка, търговски кампании и проучвания.',
-          href: '/kol-tsentar-uslugi/',
-          Icon: Headset,
-        }}
+        service={SERVICE_PAGES.callCenter}
         postSlugs={['upravlenie-na-chat-kanali', 'nps-i-udovletvorenost-na-klientite']}
+        className="bg-white"
       />
 
       <ServicesCta />

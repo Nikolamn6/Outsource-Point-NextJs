@@ -1,5 +1,6 @@
 import { CONTACT_INFO } from '@/data/siteData';
 import { COMPANY_INFO } from '@/data/legalData';
+import { SHOW_PRICING_PAGE } from '@/data/siteConfig';
 
 // Single source of truth for domain + brand. Change SITE_URL in one place to
 // re-point every canonical URL, Open Graph tag, sitemap entry and JSON-LD block.
@@ -189,9 +190,26 @@ export const PAGE_META = {
 };
 
 // Routes that belong in the sitemap (indexable only — the appointment page is noindex).
+// The pricing page is listed only while it is enabled in data/siteConfig.js.
 export const SITEMAP_ROUTES = Object.keys(PAGE_META).filter(
-  (route) => route !== '/zapazi-chas/',
+  (route) => route !== '/zapazi-chas/' && (SHOW_PRICING_PAGE || route !== '/ceni/'),
 );
+
+// FAQPage schema built from the same items that are rendered on the page.
+export function faqJsonLd(path, items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}${path}#faq`,
+    url: `${SITE_URL}${path}`,
+    inLanguage: 'bg-BG',
+    mainEntity: items.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  };
+}
 
 // Dedicated Schema.org `Service` block for each individual service page.
 export function serviceJsonLd(path, { serviceType, channels, audiences } = {}) {

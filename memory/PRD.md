@@ -36,6 +36,12 @@ project in **JavaScript (no TypeScript)**, configured for **static HTML export**
 - Service pages layout: centered text + image on top → service cards / supported channels below →
   IndustriesSection (data/industriesData.js, unique list per page) → CertificationsStrip →
   RelatedServices (other service + 2 blog posts) → ServicesCta. Service JSON-LD includes `audience`.
+- Service pages order: main → IndustriesSection (#industrii) → FaqSection (#vaprosi, <details>, FAQPage
+  JSON-LD from data/faqData.js) → CertificationsStrip → RelatedServices → ServicesCta.
+- Pricing page HIDDEN: data/siteConfig.js SHOW_PRICING_PAGE=false; page kept in app/_ceni (private folder).
+  Restore: flag → true, rename app/_ceni → app/ceni, rebuild (nav, footer, CTA buttons, sitemap follow the flag).
+- Home: HomeIndustries band after "Нашите услуги" (chips → /service/#industrii).
+- Blog posts: BlogRelatedServices aside at the end (data/servicePages.js maps post → services).
 
 ## SEO
 - Unique `metadata` per page (title 50–60, description 140–160), canonical (trailing slash),

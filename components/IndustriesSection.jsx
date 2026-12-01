@@ -1,6 +1,6 @@
 // "Подходящи индустрии" section for the service pages (server component).
-const IndustriesSection = ({ label, title, intro, items = [] }) => (
-  <section className="section-padding bg-slate-50" data-testid="industries-section">
+const IndustriesSection = ({ label, title, intro, items = [], id = 'industrii' }) => (
+  <section id={id} className="section-padding bg-slate-50 scroll-mt-24" data-testid="industries-section">
     <div className="max-w-7xl mx-auto px-4 md:px-8">
       <div className="text-center mb-12">
         <span className="text-sm font-semibold text-[#2ED573] uppercase tracking-wider">{label}</span>
